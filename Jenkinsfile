@@ -1,5 +1,9 @@
 pipeline {
     agent any
+    tools {
+        jdk 'jdk-21'
+        maven 'maven-3'
+    }
 
     environment {
         DEPLOY_DIR='/opt/apps/jenkins-cicd-demo'
@@ -7,6 +11,16 @@ pipeline {
     }
 
     stages {
+        stage('Build & Test (CI)') {
+            steps {
+                sh '''
+                    echo "PATH=$PATH"
+                    which mvn || true
+                    mvn -version
+                    mvn clean package
+                '''
+            }
+        }
         stage('Checkout') {
             steps {
                 checkout scm
