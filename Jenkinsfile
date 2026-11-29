@@ -11,16 +11,7 @@ pipeline {
     }
 
     stages {
-        stage('Build & Test (CI)') {
-            steps {
-                sh '''
-                    echo "PATH=$PATH"
-                    which mvn || true
-                    mvn -version
-                    mvn clean package
-                '''
-            }
-        }
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -29,7 +20,12 @@ pipeline {
         stage('Build & Test (CI)') {
             steps {
                 // Runs, validates, compile, test-compile, test, and package
-                sh 'mvn clean package'
+                sh '''
+                    echo "PATH=$PATH"
+                    which mvn || true
+                    mvn -version
+                    mvn clean package
+                '''
             }
             post {
                 always {
