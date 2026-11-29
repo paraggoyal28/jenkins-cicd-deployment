@@ -35,7 +35,7 @@ pipeline {
         }
         stage('Archive Artifact') {
             steps {
-                archiveArtifacts artifacts: "target/${JAR_HOME}", fingerprint: true
+                archiveArtifacts artifacts: "target/${JAR_NAME}", fingerprint: true
             }
         }
         stage('Auto-Deploy (CD)') {
@@ -45,7 +45,7 @@ pipeline {
             steps {
                 sh """
                     mkdir -p ${DEPLOY_DIR}
-                    cp target/${JAR_HOME} ${DEPLOY_DIR}/app.jar
+                    cp target/${JAR_NAME} ${DEPLOY_DIR}/app.jar
 
                     # Stop previous instance if running
                     if [ -f ${DEPLOY_DIR}/app.pid ]; then
